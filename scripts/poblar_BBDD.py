@@ -514,24 +514,24 @@ def poblar_base_datos(clave_db):
                     estado = random.choices(estados_incidencia, weights=[20, 35, 30, 15])[0]
                     prioridad = random.choices(prioridades, weights=[15, 40, 35, 10])[0]
 
-            db.ejecutar(
-                """
-                INSERT INTO INCIDENCIAS
-                    (fecha_comunicacion, descripcion, estado, nivel_prioridad,
-                     canal_comunicacion, id_instituto, id_categoria, id_responsable)
-                VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
-                """,
-                (
-                    fecha_hora_aleatoria(fake, date(2026, 1, 1), date.today()),
-                    fake.random_element(INCIDENCIAS_MODELO[categoria]),
-                    estado,
-                    prioridad,
-                    fake.random_element(canales),
-                    fake.random_element(ids_institutos),
-                    ids_categorias[categoria],
-                    fake.random_element(ids_responsables),
-                ),
-            )
+                    db.ejecutar(
+                    """
+                    INSERT INTO INCIDENCIAS
+                        (fecha_comunicacion, descripcion, estado, nivel_prioridad,
+                        canal_comunicacion, id_instituto, id_categoria, id_responsable)
+                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
+                    """,
+                    (
+                        fecha_hora_aleatoria(fake, date(2026, 1, 1), date.today()),
+                        fake.random_element(INCIDENCIAS_MODELO[categoria]),
+                        estado,
+                        prioridad,
+                        fake.random_element(canales),
+                        fake.random_element(ids_institutos),
+                        ids_categorias[categoria],
+                        fake.random_element(ids_responsables),
+                    ),
+                    )
 
         # 11. ANALISIS
         registros_analisis = []
